@@ -1,0 +1,32 @@
+# Local secrets
+.env
+.env.*
+!.env.example
+.node_token
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Node / Vite
+node_modules/
+dist/
+build/
+.vite/
+coverage/
+
+# Runtime artifacts
+artifacts/runtime/
+*.log
+*.pid
+
+# OS/editor
+.DS_Store
+*.swp
+
+# Large local demo/archive drops
+*.zip

@@ -1,0 +1,140 @@
+# Hapa LuminaStem Station
+
+Hapa LuminaStem Station is a local-first Hapa media/embodiment node: a React + Three.js music visualization workbench backed by a loopback FastAPI node that proxies Gemini calls behind bearer-token auth.
+
+This README separates verified repository facts from inferred ecosystem role. Verified facts come from the files in this repository as of 2026-05-21; runtime status is only claimed where a command was run in this sweep.
+
+## Verified repository shape
+
+- `luminastem-3d/` — canonical Vite + React + Three.js frontend. The older `web/` tree is deprecated and should be ignored for active work.
+- `hapa_luminastem_node/` — FastAPI backend package.
+- `scripts/luminastem_station_ctl.py` — start/stop/status/restart/shell helper for the backend + frontend pair.
+- `scripts/luminastem_station_shell.swift` — macOS Swift launcher that streams backend/frontend logs to the terminal.
+- `.mind/Comms/PROTOCOL.md` — local multi-agent collaboration protocol.
+- `campfire-readme.md` and `CAMPFIRE.md` — mythopoetic/campfire context for the station.
+- `artifacts/runtime/` — generated runtime state/log output; intentionally gitignored.
+
+## Inferred Hapa ecosystem role
+
+Within Hapa, LuminaStem is best treated as an embodiment/media station: it turns audio, captured media, loops, and AI-generated analysis into spatial/visual interfaces for operators and Phamiliars. It is adjacent to Cymatica/media-generation work and to the local node mesh, but this repository itself currently verifies only the LuminaStem frontend plus its local Gemini proxy node.
+
+Global wiki anchor: [[Nodes/Existing/hapa-luminastem-station]] in `/Users/calderwong/Desktop/Hapa_Worldbuilding_Wiki`.
+
+## Runtime surfaces
+
+### Backend node
+
+- Default URL: `http://127.0.0.1:8732`
+- Default host is loopback-only unless `HAPA_LUMINASTEM_NODE_ALLOW_NON_LOOPBACK` or `HAPA_LUMINASTEM_ALLOW_NON_LOOPBACK` is truthy.
+- Token source order: `HAPA_LUMINASTEM_NODE_TOKEN`, token file, generated token.
+- Default token file: `.node_token` in the repository root.
+- Public endpoint:
+  - `GET /health`
+- Bearer-token endpoints:
+  - `GET /capabilities`
+  - `POST /v1/gemini/generateContent`
+
+### Frontend
+
+- Canonical frontend directory: `luminastem-3d/`
+- Dev server command: `npm run dev`
+- Vite config pins dev host to `127.0.0.1` and port `3000`.
+- Vite proxy routes:
+  - `/__hapa/luminastem/*` -> LuminaStem backend, with `Authorization: Bearer <token>` injected when available.
+  - `/__hapa/llada/*` -> optional LLaDA node target when configured.
+
+## Inputs and outputs
+
+Verified / documented inputs:
+
+- Audio/video/media files imported in the frontend.
+- Webcam, screen, and microphone captures through the Media Suite v2 UI.
+- Optional backend-only Gemini API key via `GEMINI_API_KEY`, `HAPA_LUMINASTEM_GEMINI_API_KEY`, or `GOOGLE_API_KEY`.
+- Optional node configuration via `HAPA_LUMINASTEM_NODE_*` environment variables.
+
+Verified / documented outputs:
+
+- Browser-side 3D scene state, media placements, stems, loop packs, and session/export bundles.
+- Backend JSON responses from `/health`, `/capabilities`, and the Gemini proxy.
+- Runtime logs/state under `artifacts/runtime/` when launched through `scripts/luminastem_station_ctl.py`.
+
+## Quickstart
+
+### 1. Backend setup
+
+From the repository root:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+# edit .env and set GEMINI_API_KEY if Gemini proxy calls should work
+python3 -m hapa_luminastem_node
+```
+
+The backend writes `.node_token` on first run when no token already exists.
+
+### 2. Frontend setup
+
+From `luminastem-3d/`:
+
+```bash
+npm install
+npm run dev
+```
+
+Open the Vite URL shown in the terminal, normally `http://127.0.0.1:3000`.
+
+### 3. Station launcher
+
+From the repository root:
+
+```bash
+python3 scripts/luminastem_station_ctl.py start
+python3 scripts/luminastem_station_ctl.py status
+python3 scripts/luminastem_station_ctl.py stop
+```
+
+On macOS, the shell launcher can stream both processes in one terminal:
+
+```bash
+python3 scripts/luminastem_station_ctl.py shell
+# or directly:
+swift scripts/luminastem_station_shell.swift
+```
+
+## Verification commands
+
+Cheap checks used for this documentation/licensing sweep:
+
+```bash
+python3 -m compileall hapa_luminastem_node scripts
+cd luminastem-3d && npm run build
+```
+
+Runtime smoke test, after the backend is running:
+
+```bash
+python3 -m hapa_luminastem_node.self_test
+```
+
+Require Gemini proxy success:
+
+```bash
+python3 -m hapa_luminastem_node.self_test --require-gemini
+```
+
+## Collaboration protocol
+
+Before editing high-collision files, read `.mind/Comms/PROTOCOL.md` and leave a session note in `.mind/Comms/`. Hot files include `luminastem-3d/App.tsx`, `luminastem-3d/vite.config.ts`, `luminastem-3d/package.json`, `hapa_luminastem_node/server.py`, `hapa_luminastem_node/config.py`, and `requirements.txt`.
+
+## License and attribution
+
+Project-level license: MIT, copyright Hapa.ai / Calder Wong. See `LICENSE`.
+
+Third-party packages retain their own licenses. Do not remove dependency license notices from `node_modules`, package metadata, generated bundles, vendored code, or other upstream materials.
+
+### Bananas attribution option
+
+Contributors may opt into Bananas work-contribution tracking for attribution. Bananas is an attribution/accounting layer for recognizing human and agent contributions; opting in is not required to receive the MIT license grant and does not replace normal commit history, issue references, or third-party license obligations.
