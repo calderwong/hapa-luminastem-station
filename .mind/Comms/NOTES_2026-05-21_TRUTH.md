@@ -11,7 +11,7 @@
   - `LICENSE`
   - `.gitignore`
   - `.mind/Comms/NOTES_2026-05-21_TRUTH.md`
-  - `/Users/calderwong/Desktop/Hapa_Worldbuilding_Wiki/Nodes/Existing/hapa-luminastem-station.md`
+  - `${HAPA_SYSTEM_ROOT}/canon/wiki/hapa-worldbuilding-wiki/SOURCE/Nodes/Existing/hapa-luminastem-station.md`
 - Timebox: single kanban run.
 
 ## Session Status (2026-05-21 22:24 UTC)

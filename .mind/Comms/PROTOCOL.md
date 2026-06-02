@@ -86,8 +86,8 @@ Frontend (from `luminastem-3d/`):
 
 Aligned with the ecosystem snapshot:
 
-- `/Users/calderwong/Desktop/.Overwatch/reference/HAPA_AG_COMMS_PROTOCOL.md`
+- `${HAPA_SYSTEM_ROOT}/ops/overwatch/overwatch/SOURCE/reference/HAPA_AG_COMMS_PROTOCOL.md`
 
 Cross-agent handoffs (Overwatch pass):
 
-- `/Users/calderwong/Desktop/.Overwatch/ecosystem/TASK_INBOX.md`
+- `${HAPA_SYSTEM_ROOT}/ops/overwatch/overwatch/SOURCE/ecosystem/TASK_INBOX.md`
