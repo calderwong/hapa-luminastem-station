@@ -1,0 +1,13 @@
+{
+  "node_type": "hapa-luminastem-station",
+  "display_name": "Hapa LuminaStem Station",
+  "description": "Loopback FastAPI media/embodiment station with React/Three.js stem, capture, and spatial-media workbench.",
+  "default_port": 8732,
+  "auth_type": "loopback_bearer",
+  "launch_config": {"command": "python3 scripts/luminastem_station_ctl.py start", "cwd": "${HAPA_NODE_ROOT}"},
+  "capabilities": ["spatial-media", "stem-visualization", "media-capture", "gemini-proxy", "llada-proxy"],
+  "endpoints": {"health": "/health", "capabilities": "/capabilities", "gemini_generate": "/v1/gemini/generateContent"},
+  "ui": {"entry": "luminastem-3d/", "dev_command": "cd luminastem-3d && npm run dev", "default_port": 3000},
+  "parity": {"api": true, "cli": false, "ui": true, "scope": "Lifecycle helpers exist, but a stable node CLI contract remains a Wave 2 gap. Gemini execution requires explicit local credentials."},
+  "docs": {"readme": "README.md", "agents": "AGENTS.md", "interfaces": "docs/INTERFACES.md", "connectivity": "docs/HAPA_CONNECTIVITY.md"}
+}

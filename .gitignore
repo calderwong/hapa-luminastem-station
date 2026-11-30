@@ -30,6 +30,7 @@ artifacts/runtime/
 
 # Large local demo/archive drops
 *.zip
+graphify-out/
 # Hapa GitHub safety: local secrets, credentials, dependencies, generated sidecars
 !.env.sample
 !.env.template

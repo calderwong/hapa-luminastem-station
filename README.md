@@ -211,3 +211,5 @@ Prototype station for 3D/audio stem visualization and media-suite experiments li
 
 [Open the Hapa Node Atlas demo](https://calderwong.github.io/hapa-node-atlas/)
 <!-- HAPA_NODE_ATLAS_DEMO:END -->
+
+See the [interface contract](docs/INTERFACES.md) for local setup and behavior.
