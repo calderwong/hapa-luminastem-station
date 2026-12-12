@@ -1,5 +1,7 @@
 # Hapa LuminaStem Station
 
+[Interface coverage and verification](docs/FEATURE_PARITY.md)
+
 Hapa LuminaStem Station is a local-first Hapa media/embodiment node: a React + Three.js music visualization workbench backed by a loopback FastAPI node that proxies Gemini calls behind bearer-token auth.
 
 This README separates verified repository facts from inferred ecosystem role. Verified facts come from the files in this repository as of 2026-05-21; runtime status is only claimed where a command was run in this sweep.
