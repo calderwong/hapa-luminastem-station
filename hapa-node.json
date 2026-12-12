@@ -1,4 +1,7 @@
 {
+  "id": "hapa-luminastem-station",
+  "name": "Hapa LuminaStem Station",
+  "intention": "Loopback FastAPI media/embodiment station with React/Three.js stem, capture, and spatial-media workbench.",
   "node_type": "hapa-luminastem-station",
   "display_name": "Hapa LuminaStem Station",
   "description": "Loopback FastAPI media/embodiment station with React/Three.js stem, capture, and spatial-media workbench.",
